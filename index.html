@@ -838,7 +838,57 @@ html[lang=zh-CN] #research .r-section>h3{letter-spacing:0}
 #wonder:not([open]) summary:is(:hover,:focus-visible):after{transform:rotate(15deg)}
 }
 @media(prefers-reduced-motion:reduce){.greet .spark{animation:none}.greet .woof{animation:stillHi 2s step-end}@keyframes stillHi{from{opacity:1}to{opacity:0}}}
-</style></head>
+</style><script>
+(()=>{
+ if(location.hostname!=='jerinhou.github.io')return;
+ try{
+  if(location.hash==='#exclude-my-visits'){
+   localStorage.setItem('umami.disabled','1');
+   history.replaceState(null,'','/');
+   if(localStorage.getItem('umami.disabled')==='1')document.title='Visits excluded · Jialing Hou';
+   return;
+  }
+  if(localStorage.getItem('umami.disabled'))return;
+ }catch{}
+ if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return;
+ const tracker=document.createElement('script');
+ tracker.src='https://cloud.umami.is/script.js';
+ tracker.dataset.websiteId='bace75aa-f9db-40a8-9b55-e607a860e24b';
+ tracker.dataset.autoTrack='false';
+ tracker.referrerPolicy='no-referrer';
+ const queue=[];
+ let ready=false;
+ function send(name){
+  if(!ready){queue.push(name);return}
+  window.umami.track(props=>({...props,url:'/',referrer:'',title:'The 19th Hole',...(name?{name}:{})}));
+ }
+ tracker.onload=()=>{
+  if(!window.umami?.track)return;
+  ready=true;
+  send();
+  queue.forEach(send);
+  queue.length=0;
+ };
+ let previous='';
+ function project(){
+  const key=location.hash.slice(1);
+  if(key!==previous&&['feedback','coaching','golf'].includes(key))send('project-'+key);
+  previous=key;
+ }
+ project();
+ addEventListener('hashchange',project);
+ document.addEventListener('toggle',({target})=>{
+  if(target.open&&['personal','wonder'].includes(target.id))send('open-'+target.id);
+ },true);
+ document.addEventListener('click',({target})=>{
+  if(target.closest('#poodle'))send('open-cookie');
+  else if(target.closest('#putt'))send('play-golf');
+  else if(target.closest('a[href^="https://doi.org/"]'))send('paper-doi');
+ });
+ document.head.append(tracker);
+})();
+</script>
+</head>
 <body id="top" class="academic">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
  <defs>
