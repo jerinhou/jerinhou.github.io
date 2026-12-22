@@ -866,6 +866,7 @@ html[lang=zh-CN] #research .r-section>h3{letter-spacing:0}
   if(!window.umami?.track)return;
   ready=true;
   send();
+  if(new URLSearchParams(location.search).get('src')==='signature')send('visit-email-signature');
   queue.forEach(send);
   queue.length=0;
  };
@@ -883,8 +884,24 @@ html[lang=zh-CN] #research .r-section>h3{letter-spacing:0}
  document.addEventListener('click',({target})=>{
   if(target.closest('#poodle'))send('open-cookie');
   else if(target.closest('#putt'))send('play-golf');
-  else if(target.closest('a[href^="https://doi.org/"]'))send('paper-doi');
  });
+ function outbound({target,type,button}){
+  if(type==='auxclick'&&button!==1)return;
+  const link=target.closest('a[href]');
+  if(!link)return;
+  const url=new URL(link.href,location.href);
+  if(url.protocol==='mailto:')return send('click-email');
+  if(!['https:','http:'].includes(url.protocol)||url.origin===location.origin)return;
+  const labels=new Map([
+   ['doi.org','paper-doi'],['scholar.google.com','click-scholar'],
+   ['profiles.sydney.edu.au','click-supervisor'],['www.linkedin.com','click-linkedin'],
+   ['www.strava.com','click-strava'],['www.google.com','click-maps'],
+   ['orcid.org',link.matches('.grant-ref')||link.closest('.news-text')?'click-funding':'click-orcid']
+  ]);
+  send(labels.get(url.hostname)||'click-external');
+ }
+ document.addEventListener('click',outbound,true);
+ document.addEventListener('auxclick',outbound,true);
  document.head.append(tracker);
 })();
 </script>
