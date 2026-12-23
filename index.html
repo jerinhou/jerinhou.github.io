@@ -685,6 +685,13 @@ html[lang=zh-CN] #research .r-section>h3{letter-spacing:0}
  .academic #lang{font-size:.78rem;padding-left:2vw}
 }
 @media print{.academic #more{display:none}}
+
+#coaching-updates{font-size:1.45rem;margin:0 0 .7rem}
+.review-log{margin:0;line-height:1.65}
+.review-log>div{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding:.65rem 0}
+.review-log dt{color:#586560;font-weight:600}
+.review-log dd{margin:0}
+@media(max-width:540px){.review-log>div{grid-template-columns:1fr;gap:.15rem}}
 </style><style>.course-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #e0e7e4}.academic #more .course-head h2{border:0}.course-head .tool{color:#0c6454;font-size:14px;font-weight:600}#profiles .tools{display:flex;flex-wrap:wrap;gap:5px 16px}#profiles .tool{white-space:nowrap}@media(max-width:680px){.academic .profile{padding-bottom:104px}#profiles .tools{display:grid;grid-template-columns:auto auto;gap:2px 28px}}</style>
 <style>
 #atlas{margin:29px 0 40px}
@@ -1013,7 +1020,7 @@ html[lang=zh-CN] #research .r-section>h3{letter-spacing:0}
 <li class="news-item earlier" id="entry-2026-10-22"><time datetime="2026-10-22"><span class="en">22 Oct</span><span class="zh">10 月 22 日</span></time><div class="news-text en" lang="en"><p>Not much progress today.</p></div><div class="news-text zh" lang="zh-CN"><p>今天没什么进展。</p></div></li>
 <li class="news-item earlier" id="entry-2026-10-08"><time datetime="2026-10-08"><span class="en">8 Oct</span><span class="zh">10 月 8 日</span></time><div class="news-text en" lang="en"><p>People held up a sign for me at a tournament in LA. Spent nine holes wondering when I’d got myself an American fan club and the rest of the weekend telling everyone about it. Just spotted the same sign in our office…</p></div><div class="news-text zh" lang="zh-CN"><p>在洛杉矶打比赛，有人举牌给我加油。我花了九个洞琢磨自己什么时候在美国有了粉丝，又花了整个周末四处炫耀。刚刚在办公室看到了同一块牌子……</p></div></li>
 <li class="news-item earlier" id="entry-2026-10-01"><time datetime="2026-10-01"><span class="en">1 Oct</span><span class="zh">10 月 1 日</span></time><div class="news-text en" lang="en"><p>🐻 I’ve joined a research team at the University of California, Los Angeles (UCLA), exploring how AI and digital feedback shape athletes’ judgements about their own performance, learning and recovery. That’s one more time zone to keep track of.</p></div><div class="news-text zh" lang="zh-CN"><p>🐻 加入加州大学洛杉矶分校（UCLA）的研究团队，关注人工智能与数字反馈如何影响运动员对自身表现、学习与恢复状态的判断。我的生活里又多了一个时区。</p></div></li>
-<li class="news-item earlier" id="entry-2026-06-08"><time datetime="2026-06-08"><span class="en">8 Jun</span><span class="zh">6 月 8 日</span></time><div class="news-text en" lang="en"><p>😭💔 My first journal rejection just landed in my inbox. 51 reviewer comments. I’ll get to them. Today I’m just a little sad.</p></div><div class="news-text zh" lang="zh-CN"><p>😭💔 刚收到人生第一封论文拒稿信。51 条审稿意见。我会一条条看的。今天先让我难过一下。</p></div></li>
+<li class="news-item earlier" id="entry-2026-06-08"><time datetime="2026-06-08"><span class="en">8 Jun</span><span class="zh">6 月 8 日</span></time><div class="news-text en" lang="en"><p>😭💔 My first journal rejection. 51 reviewer comments.</p></div><div class="news-text zh" lang="zh-CN"><p>😭💔 人生第一次拒稿。51 条审稿意见。</p></div></li>
 <li class="news-item earlier" id="entry-2026-05-13"><time datetime="2026-05-13"><span class="en">13 May</span><span class="zh">5 月 13 日</span></time><div class="news-text en" lang="en"><p>😄 We’ve submitted our paper on golf training and skill transfer to the <em>International Journal of Sports Science &amp; Coaching</em>. My first journal submission. Wish us luck! 🤞</p></div><div class="news-text zh" lang="zh-CN"><p>😄 我们向 <em>International Journal of Sports Science &amp; Coaching</em> 提交了关于高尔夫训练与技能迁移的研究论文。人生第一次期刊投稿，祝我们好运！🤞</p></div></li>
 <li class="news-item earlier" id="entry-2026-04-23"><time datetime="2026-04-23"><span class="en">23 Apr</span><span class="zh">4 月 23 日</span></time><div class="news-text en" lang="en"><p>🎓🥂 Graduation day in the Great Hall at the University of Sydney! I only decided to come back for the ceremony 48 hours ago. My suit still smells faintly of the last golf dinner I wore it to.</p></div><div class="news-text zh" lang="zh-CN"><p>🎓🥂 在悉尼大学 Great Hall 参加了我的硕士毕业典礼。直到典礼开始前 48 小时，我才决定赶回悉尼。我的西装上甚至还留着上一场高尔夫晚宴的味道。</p></div></li>
 <li class="news-item earlier" id="entry-2026-02-06"><time datetime="2026-02-06"><span class="en">6 Feb</span><span class="zh">2 月 6 日</span></time><div class="news-text en" lang="en"><p>🥳 Just got my master’s dissertation mark back. 90/100 (High Distinction)!</p></div><div class="news-text zh" lang="zh-CN"><p>🥳 硕士论文成绩出来了，90/100（High Distinction）！</p></div></li></ol></section>
@@ -1312,6 +1319,13 @@ let timer;new IntersectionObserver(([e])=>{clearInterval(timer);if(e.isIntersect
     <span class="en">This scoping review maps existing research on the role of performance information in coaches’ professional judgement and decision-making. It considers the implications for coaching practice, coach education and future research.</span>
     <span class="zh">本研究通过范围综述，系统梳理运动表现信息在高水平竞技体育教练专业判断与决策中的作用，旨在为教练实践、教练教育及未来研究提供参考。</span>
   </p>
+  <section aria-labelledby="coaching-updates" style="margin-top:2.25rem">
+    <h2 id="coaching-updates"><span class="en">Project updates</span><span class="zh">项目进展</span></h2>
+    <dl class="review-log">
+      <div><dt><time datetime="2026-11"><span class="en">Nov 2026</span><span class="zh">2026 年 11 月</span></time></dt><dd><span class="en">Title and abstract screening is underway.</span><span class="zh">正在进行标题与摘要筛选。</span></dd></div>
+      <div><dt><time datetime="2026-10"><span class="en">Oct 2026</span><span class="zh">2026 年 10 月</span></time></dt><dd><span class="en">The search strategy has been finalised and database searches completed.</span><span class="zh">已确定检索策略并完成数据库检索。</span></dd></div>
+    </dl>
+  </section>
   <nav class="project-links">
     <a class="g-back" href="#research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span class="en">All research</span><span class="zh">返回全部研究</span></a>
     <a class="g-back" href="#feedback"><span class="en">Digital Feedback and Athlete Judgement</span><span class="zh">数字反馈与运动员的判断力</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21m-7-7 7 7-7 7"/></svg></a>
