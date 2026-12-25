@@ -1488,39 +1488,12 @@ let timer;new IntersectionObserver(([e])=>{clearInterval(timer);if(e.isIntersect
   <a class="g-back end-link" href="#research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span class="en">All research</span><span class="zh">返回全部研究</span></a>
 </main>
 
+<div class="wrap" style="margin-top:32px;font-size:13px"><a href="./privacy.html" class="en">Privacy</a><a href="./privacy.html#zh" class="zh">隐私说明</a></div>
 <footer class="wrap row">
  <small>© Jerin</small>
- <button id="privacyInfo" type="button" style="font:inherit;color:inherit;border:none;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px" aria-controls="statsInfo" aria-expanded="false"><span class="en">Privacy</span><span class="zh">隐私说明</span></button>
  <a href="#top"><span class="en">Back to top</span><span class="zh">回到顶部</span><svg aria-hidden="true"><use href="#up"/></svg></a>
 </footer>
-<aside id="statsInfo" class="wrap" hidden aria-labelledby="statsHeading">
-<h3 id="statsHeading"><span class="en">Website analytics</span><span class="zh">网站访问统计</span></h3>
-<p><span class="en">I use Umami to understand how people use this site. It groups page views, selected clicks, sections viewed and estimated active time by session, with approximate location and device information. I use these reports to improve the site. This site does not record typed text or screen replays.</span><span class="zh">我使用 Umami 了解网站使用情况，改进内容和排版。统计按会话记录页面浏览、部分点击、浏览板块和估算的活跃时间，以及大致地区和设备信息。本站不录制屏幕或输入内容。</span></p>
-<p id="statsStatus"></p>
-<div><button id="statsSwitch" type="button"></button> <button type="button" id="statsClose"><span class="en">Close</span><span class="zh">关闭</span></button></div></aside>
-<style>#statsInfo[hidden]{display:none!important}#statsInfo{padding-bottom:32px;color:#40564e;font-size:14px}#statsInfo h3{font-size:16px;margin:0}#statsInfo button{padding:8px 12px;background:#edf5f2;color:#096553;border:0;border-radius:6px;cursor:pointer;font:inherit}#statsInfo p{font-size:15px;margin:14px 0}</style>
-<script>
-(()=>{
- const btn=document.getElementById('statsSwitch'),msg=document.getElementById('statsStatus');
- const blocked=navigator.doNotTrack==='1'||navigator.globalPrivacyControl;
- const toggle=document.getElementById('privacyInfo'),info=document.getElementById('statsInfo');
- document.getElementById('statsClose').onclick=()=>{toggle.click();toggle.focus()};
- toggle.addEventListener('click',()=>{
-  info.hidden=!info.hidden;
-  toggle.setAttribute('aria-expanded',String(!info.hidden));
-  if(info.hidden)return;
-  requestAnimationFrame(()=>info.scrollIntoView({block:'nearest',behavior:'instant'}));
-  const zh=document.documentElement.lang==='zh-CN';
-  try{
-   const off=!!localStorage.getItem('umami.disabled');
-   btn.hidden=!!blocked;
-   msg.textContent=blocked?(zh?'浏览器已阻止统计。':'Analytics disabled by browser preference.'):(off?(zh?'此浏览器已退出统计。':'Analytics off in this browser.'):(zh?'可在此浏览器中退出统计。':'You can opt out in this browser.'));
-   btn.textContent=off?(zh?'重新启用':'Enable analytics'):(zh?'退出统计':'Opt out');
-   btn.onclick=()=>{if(off)localStorage.removeItem('umami.disabled');else localStorage.setItem('umami.disabled','1');location.reload()};
-  }catch{btn.hidden=true;msg.textContent=zh?'浏览器不允许保存设置。':'Browser preferences cannot be saved.'}
- });
-})();
-</script>
+
 <script>
 const $=q=>document.querySelector(q),all=q=>Array.from(document.querySelectorAll(q));
 const doc=document.documentElement,lang=$('#lang'),nav=$('.nav'),home=$('#home');
