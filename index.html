@@ -90,7 +90,7 @@ h2{font-size:clamp(36px,4.8vw,62px);line-height:1.08;letter-spacing:-.055em}
 #bio-research .tool:hover{border-color:var(--ink)}
 footer{margin-top:90px;padding:29px 0 43px;border-top:1px solid var(--hair);font-size:14px;gap:12px}
 footer a{display:flex;gap:8px;align-items:center;font-weight:600}
-footer svg{width:16px}
+footer svg{width:16px;height:16px}
 footer small{font-size:14px}
 @media(max-width:950px){
 :root{--wrap:88vw;--navh:74px}
@@ -987,7 +987,11 @@ html[lang=zh-CN] #research .r-section>h3{letter-spacing:0}
 #log27 .key27 i{margin:0;border-radius:2px}
 #log27 .key27 span{padding:0 3px}
 #more .syncnote{font-size:13px;color:#65756f;font-style:italic;margin:24px 0 0;border-top:1px solid #e2eae6;padding-top:12px}
-</style><style>#log27 .key27 .level{display:inline-flex;align-items:center;gap:4px}#log27 .key27{color:#596b65;font-size:12px;justify-content:flex-end}</style></head>
+</style><style>#log27 .key27 .level{display:inline-flex;align-items:center;gap:4px}#log27 .key27{color:#596b65;font-size:12px;justify-content:flex-end}</style><style>
+footer.wrap.row{flex-wrap:wrap;row-gap:5px}
+footer .usage-note{flex:0 0 100%;font-size:12px;line-height:1.6;color:#596b65}
+footer .usage-note a{display:inline;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px}
+</style></head>
 <body id="top" class="academic">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
  <defs>
@@ -1488,10 +1492,10 @@ let timer;new IntersectionObserver(([e])=>{clearInterval(timer);if(e.isIntersect
   <a class="g-back end-link" href="#research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span class="en">All research</span><span class="zh">返回全部研究</span></a>
 </main>
 
-<div class="wrap" style="margin-top:32px;font-size:13px"><a href="./privacy.html" class="en">Privacy</a><a href="./privacy.html#zh" class="zh">隐私说明</a></div>
 <footer class="wrap row">
  <small>© Jerin</small>
  <a href="#top"><span class="en">Back to top</span><span class="zh">回到顶部</span><svg aria-hidden="true"><use href="#up"/></svg></a>
+ <small class="usage-note"><span class="en"><a href="./privacy.html">Umami</a> helps me understand how you use this website.</span><span class="zh"><a href="./privacy.html#zh">Umami</a> 帮助我了解您如何使用本网站。</span></small>
 </footer>
 
 <script>
