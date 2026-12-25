@@ -1607,7 +1607,7 @@ flag.onclick=async()=>{
  ball.hidden=true;ball.getAnimations().forEach(a=>a.cancel());
  if(!miss)flag.querySelector('svg').animate({transform:['rotate(0)','rotate(-10deg)','rotate(6deg)','rotate(-3deg)','rotate(0)'],transformOrigin:['42% 74%','42% 74%']},440);
  }
- msg.textContent='That’s golf.';timer=setTimeout(()=>msg.textContent='',2000);busy=false
+ msg.innerHTML=miss?'That’s golf.':'<i>p</i> &lt; .05, score &lt; 72';timer=setTimeout(()=>msg.textContent='',2000);busy=false
 };
 })();
 </script></body></html>
