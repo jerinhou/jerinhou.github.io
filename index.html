@@ -865,16 +865,16 @@ html[lang=zh-CN] #research .r-section>h3{letter-spacing:0}
  tracker.referrerPolicy='no-referrer';
  const queue=[];
  let ready=false;
- function send(name){
-  if(!ready){queue.push(name);return}
-  window.umami.track(props=>({...props,url:'/',referrer:'',title:'The 19th Hole',...(name?{name}:{})}));
+ function send(name,data){
+  if(!ready){queue.push([name,data]);return}
+  window.umami.track(props=>({...props,url:'/',referrer:'',title:'The 19th Hole',...(name?{name}:{}),...(data?{data}:{})}));
  }
  tracker.onload=()=>{
   if(!window.umami?.track)return;
   ready=true;
   send();
   if(new URLSearchParams(location.search).get('src')==='signature')send('visit-email-signature');
-  queue.forEach(send);
+  queue.forEach(args=>send(...args));
   queue.length=0;
  };
  let previous='';
@@ -909,6 +909,62 @@ html[lang=zh-CN] #research .r-section>h3{letter-spacing:0}
  }
  document.addEventListener('click',outbound,true);
  document.addEventListener('auxclick',outbound,true);
+ document.addEventListener('DOMContentLoaded',()=>{
+  const blocks=['about','news','research','more','feedback','coaching','golf'].map(id=>document.getElementById(id));
+  const foot=document.querySelector('footer'), seen=new Set();
+  let current='', elapsed=0, last=performance.now(), active=last, pending=false, suspended=false;
+  function flush(){
+   if(current && elapsed>=1000)send('time-'+current,{section:current,seconds:Math.round(elapsed/1000)});
+   elapsed=0;
+  }
+  function reach(id){
+   if(!seen.has(id)){seen.add(id);send('reach-'+id)}
+  }
+  function sample(input=false){
+   const now=performance.now();
+   if(current && now-last<5000)elapsed+=Math.max(0,Math.min(now,active+60000)-last);
+   last=now;
+   if(input)active=now;
+   let next='', max=0;
+   if(!suspended&&!document.hidden&&document.hasFocus()&&now-active<60000){
+    const top=Math.max(0,document.querySelector('header').getBoundingClientRect().bottom);
+    for(const block of blocks){
+     const r=block.getBoundingClientRect(), size=Math.min(innerHeight,r.bottom)-Math.max(top,r.top);
+     if(size>max){max=size;next=block.id}
+    }
+    if(foot.getBoundingClientRect().top<innerHeight-20)reach('footer');
+   }
+   if(next!==current){flush();current=next}
+   if(current&&elapsed>=1000)reach(current);
+  }
+  function input(){
+   if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;sample(true)})}
+  }
+  for(const type of ['scroll','pointerdown','pointermove','keydown','focus'])window.addEventListener(type,input,{passive:true});
+  window.addEventListener('blur',()=>{suspended=true;sample()});
+  window.addEventListener('focus',()=>{suspended=false;sample(true)});
+  document.addEventListener('visibilitychange',()=>sample(!document.hidden));
+  window.addEventListener('pagehide',()=>{suspended=true;sample()});
+  window.addEventListener('pageshow',()=>{suspended=false;sample(true)});
+  setInterval(()=>sample(),1000);
+  document.addEventListener('citation-copied',()=>send('copy-citation'));
+  document.addEventListener('toggle',e=>{
+   if(!e.target.matches('details.bglog'))return;
+   send((e.target.open?'open-':'close-')+(e.target.querySelector('table')?'long-rides':'count-method'));
+  },true);
+  document.addEventListener('click',e=>{
+   const item=e.target.closest('a,button');
+   if(!item)return;
+   const href=item.getAttribute('href');
+   if(['#about','#news','#research','#more','#top'].includes(href))send('nav-'+href.slice(1));
+   if(item.id==='lang')setTimeout(()=>send(document.documentElement.lang==='zh-CN'?'language-zh':'language-en'));
+   if(item.id==='shuffle')send('shuffle-wonder');
+   if(item.matches('.news-toggle'))send(item.getAttribute('aria-expanded')==='true'?'collapse-updates':'expand-updates');
+   const year=item.dataset.year||item.closest('.tabs28')&&item.textContent.trim();
+   if(/^20[0-9]{2}$/.test(year))send((item.dataset.year?'updates-year-':'calendar-year-')+year);
+  },true);
+  document.getElementById('experiment')?.shadowRoot?.getElementById('toggle')?.addEventListener('click',e=>send(e.currentTarget.getAttribute('aria-expanded')==='true'?'open-experiment':'close-experiment'));
+ });
  document.head.append(tracker);
 })();
 </script>
@@ -1434,8 +1490,31 @@ let timer;new IntersectionObserver(([e])=>{clearInterval(timer);if(e.isIntersect
 
 <footer class="wrap row">
  <small>© Jerin</small>
+ <button id="privacyInfo" type="button" style="font:inherit;color:inherit;border:none;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px" onclick="document.getElementById('statsInfo').showModal()"><span class="en">Privacy</span><span class="zh">隐私说明</span></button>
  <a href="#top"><span class="en">Back to top</span><span class="zh">回到顶部</span><svg aria-hidden="true"><use href="#up"/></svg></a>
 </footer>
+<dialog id="statsInfo" aria-labelledby="statsHeading" style="width:min(430px,85vw);box-sizing:border-box;padding:24px;border:1px solid #dae6df;border-radius:14px;color:#20362f">
+<h3 id="statsHeading"><span class="en">Website analytics</span><span class="zh">网站访问统计</span></h3>
+<p><span class="en">I use Umami to understand how people use this site. It groups page views, selected clicks, sections viewed and estimated active time by session, with approximate location and device information. I use these reports to improve the site. This site does not record typed text or screen replays.</span><span class="zh">我使用 Umami 了解网站使用情况，改进内容和排版。统计按会话记录页面浏览、部分点击、浏览板块和估算的活跃时间，以及大致地区和设备信息。本站不录制屏幕或输入内容。</span></p>
+<p id="statsStatus"></p>
+<form method="dialog"><button id="statsSwitch" type="button"></button> <button><span class="en">Close</span><span class="zh">关闭</span></button></form></dialog>
+<style>#statsInfo::backdrop{background:#172c2755}#statsInfo button{padding:8px 12px;background:#edf5f2;color:#096553;border:0;border-radius:6px;cursor:pointer;font:inherit}#statsInfo p{font-size:15px;margin:14px 0}</style>
+<script>
+(()=>{
+ const btn=document.getElementById('statsSwitch'),msg=document.getElementById('statsStatus');
+ const blocked=navigator.doNotTrack==='1'||navigator.globalPrivacyControl;
+ document.getElementById('privacyInfo').addEventListener('click',()=>{
+  const zh=document.documentElement.lang==='zh-CN';
+  try{
+   const off=!!localStorage.getItem('umami.disabled');
+   btn.hidden=!!blocked;
+   msg.textContent=blocked?(zh?'浏览器已阻止统计。':'Analytics disabled by browser preference.'):(off?(zh?'此浏览器已退出统计。':'Analytics off in this browser.'):(zh?'可在此浏览器中退出统计。':'You can opt out in this browser.'));
+   btn.textContent=off?(zh?'重新启用':'Enable analytics'):(zh?'退出统计':'Opt out');
+   btn.onclick=()=>{if(off)localStorage.removeItem('umami.disabled');else localStorage.setItem('umami.disabled','1');location.reload()};
+  }catch{btn.hidden=true;msg.textContent=zh?'浏览器不允许保存设置。':'Browser preferences cannot be saved.'}
+ });
+})();
+</script>
 <script>
 const $=q=>document.querySelector(q),all=q=>Array.from(document.querySelectorAll(q));
 const doc=document.documentElement,lang=$('#lang'),nav=$('.nav'),home=$('#home');
@@ -1560,7 +1639,7 @@ copyRef.addEventListener('click',async()=>{
  try{
   await navigator.clipboard.writeText(citation.value);
   fallback.hidden=true;
-  copied(true);
+  copied(true);document.dispatchEvent(new Event('citation-copied'));
   copyTimer=setTimeout(()=>copied(false),2300);
  }catch{
   copied(false);
