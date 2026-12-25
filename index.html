@@ -990,7 +990,7 @@ html[lang=zh-CN] #research .r-section>h3{letter-spacing:0}
 </style><style>#log27 .key27 .level{display:inline-flex;align-items:center;gap:4px}#log27 .key27{color:#596b65;font-size:12px;justify-content:flex-end}</style><style>
 footer.wrap.row{flex-wrap:wrap;row-gap:5px}
 footer .usage-note{flex:0 0 100%;font-size:12px;line-height:1.6;color:#596b65}
-footer .usage-note a{display:inline;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px}
+footer .usage-note button{background:none;border:0;cursor:pointer;padding:3px 0;margin-left:6px;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px}
 </style></head>
 <body id="top" class="academic">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -1495,8 +1495,29 @@ let timer;new IntersectionObserver(([e])=>{clearInterval(timer);if(e.isIntersect
 <footer class="wrap row">
  <small>© Jerin</small>
  <a href="#top"><span class="en">Back to top</span><span class="zh">回到顶部</span><svg aria-hidden="true"><use href="#up"/></svg></a>
- <small class="usage-note"><span class="en"><a href="./privacy.html">Umami</a> helps me understand how you use this website.</span><span class="zh"><a href="./privacy.html#zh">Umami</a> 帮助我了解您如何使用本网站。</span></small>
+ <small class="usage-note"><span class="en">Umami helps me understand how you use this website.</span><span class="zh">Umami 帮助我了解您如何使用本网站。</span> <button type="button" hidden id="usageSwitch"><span class="en">Opt out</span><span class="zh">退出统计</span></button><span role="status" id="usageStatus"></span></small>
 </footer>
+<script>
+(()=>{
+ const b=document.getElementById('usageSwitch'),status=document.getElementById('usageStatus');
+ if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return;
+ try{
+  const off=!!localStorage.getItem('umami.disabled');
+  if(off){
+   b.querySelector('.en').textContent='Enable analytics';
+   b.querySelector('.zh').textContent='重新启用统计';
+  }
+  b.hidden=false;
+  b.onclick=()=>{
+   try{
+    if(off)localStorage.removeItem('umami.disabled');
+    else localStorage.setItem('umami.disabled','1');
+    location.reload();
+   }catch{status.textContent=document.documentElement.lang==='zh-CN'?'无法保存设置。':'Could not save preference.'}
+  };
+ }catch{}
+})();
+</script>
 
 <script>
 const $=q=>document.querySelector(q),all=q=>Array.from(document.querySelectorAll(q));
