@@ -1490,20 +1490,26 @@ let timer;new IntersectionObserver(([e])=>{clearInterval(timer);if(e.isIntersect
 
 <footer class="wrap row">
  <small>© Jerin</small>
- <button id="privacyInfo" type="button" style="font:inherit;color:inherit;border:none;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px" onclick="document.getElementById('statsInfo').showModal()"><span class="en">Privacy</span><span class="zh">隐私说明</span></button>
+ <button id="privacyInfo" type="button" style="font:inherit;color:inherit;border:none;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px" aria-controls="statsInfo" aria-expanded="false"><span class="en">Privacy</span><span class="zh">隐私说明</span></button>
  <a href="#top"><span class="en">Back to top</span><span class="zh">回到顶部</span><svg aria-hidden="true"><use href="#up"/></svg></a>
 </footer>
-<dialog id="statsInfo" aria-labelledby="statsHeading" style="width:min(430px,85vw);box-sizing:border-box;padding:24px;border:1px solid #dae6df;border-radius:14px;color:#20362f">
+<aside id="statsInfo" class="wrap" hidden aria-labelledby="statsHeading">
 <h3 id="statsHeading"><span class="en">Website analytics</span><span class="zh">网站访问统计</span></h3>
 <p><span class="en">I use Umami to understand how people use this site. It groups page views, selected clicks, sections viewed and estimated active time by session, with approximate location and device information. I use these reports to improve the site. This site does not record typed text or screen replays.</span><span class="zh">我使用 Umami 了解网站使用情况，改进内容和排版。统计按会话记录页面浏览、部分点击、浏览板块和估算的活跃时间，以及大致地区和设备信息。本站不录制屏幕或输入内容。</span></p>
 <p id="statsStatus"></p>
-<form method="dialog"><button id="statsSwitch" type="button"></button> <button><span class="en">Close</span><span class="zh">关闭</span></button></form></dialog>
-<style>#statsInfo::backdrop{background:#172c2755}#statsInfo button{padding:8px 12px;background:#edf5f2;color:#096553;border:0;border-radius:6px;cursor:pointer;font:inherit}#statsInfo p{font-size:15px;margin:14px 0}</style>
+<div><button id="statsSwitch" type="button"></button> <button type="button" id="statsClose"><span class="en">Close</span><span class="zh">关闭</span></button></div></aside>
+<style>#statsInfo[hidden]{display:none!important}#statsInfo{padding-bottom:32px;color:#40564e;font-size:14px}#statsInfo h3{font-size:16px;margin:0}#statsInfo button{padding:8px 12px;background:#edf5f2;color:#096553;border:0;border-radius:6px;cursor:pointer;font:inherit}#statsInfo p{font-size:15px;margin:14px 0}</style>
 <script>
 (()=>{
  const btn=document.getElementById('statsSwitch'),msg=document.getElementById('statsStatus');
  const blocked=navigator.doNotTrack==='1'||navigator.globalPrivacyControl;
- document.getElementById('privacyInfo').addEventListener('click',()=>{
+ const toggle=document.getElementById('privacyInfo'),info=document.getElementById('statsInfo');
+ document.getElementById('statsClose').onclick=()=>{toggle.click();toggle.focus()};
+ toggle.addEventListener('click',()=>{
+  info.hidden=!info.hidden;
+  toggle.setAttribute('aria-expanded',String(!info.hidden));
+  if(info.hidden)return;
+  requestAnimationFrame(()=>info.scrollIntoView({block:'nearest',behavior:'instant'}));
   const zh=document.documentElement.lang==='zh-CN';
   try{
    const off=!!localStorage.getItem('umami.disabled');
